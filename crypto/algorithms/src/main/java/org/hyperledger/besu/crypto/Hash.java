@@ -77,6 +77,16 @@ public abstract class Hash {
   }
 
   /**
+   * Digest using double SHA2-256 (SHA256(SHA256(input))).
+   *
+   * @param input The input bytes to produce the digest for.
+   * @return A digest.
+   */
+  public static Bytes32 doubleSha256(final Bytes input) {
+    return sha256(sha256(input));
+  }
+
+  /**
    * Digest using keccak-256.
    *
    * @param input The input bytes to produce the digest for.
