@@ -97,6 +97,21 @@ public abstract class Hash {
   }
 
   /**
+   * Digest the concatenation of two inputs using keccak-256.
+   *
+   * <p>This is a convenience for the common {@code keccak256(a || b)} pattern used when combining
+   * sibling nodes in Merkle structures, avoiding an explicit intermediate concatenation at each call
+   * site.
+   *
+   * @param left The left input bytes.
+   * @param right The right input bytes.
+   * @return A digest of {@code left || right}.
+   */
+  public static Bytes32 keccak256(final Bytes left, final Bytes right) {
+    return keccak256(Bytes.concatenate(left, right));
+  }
+
+  /**
    * Digest using RIPEMD-160.
    *
    * @param input The input bytes to produce the digest for.

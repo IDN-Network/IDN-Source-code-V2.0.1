@@ -78,4 +78,20 @@ public class HashTest {
     final Bytes result = Hash.blake2bf(Bytes.wrap(Hex.decode(inputBlake2bf)));
     assertThat(result).isEqualTo(Bytes.fromHexString(outputBlake2bf));
   }
+
+  /** Validate that doubleSha256 equals sha256 applied twice. */
+  @Test
+  public void doubleSha256Hash() {
+    final Bytes input = Bytes.wrap("cow".getBytes(UTF_8));
+    assertThat(Hash.doubleSha256(input)).isEqualTo(Hash.sha256(Hash.sha256(input)));
+  }
+
+  /** Validate that the two-argument keccak256 hashes the concatenation. */
+  @Test
+  public void keccak256OfConcatenation() {
+    final Bytes left = Bytes.wrap("cow".getBytes(UTF_8));
+    final Bytes right = Bytes.wrap("horse".getBytes(UTF_8));
+    assertThat(Hash.keccak256(left, right))
+        .isEqualTo(Hash.keccak256(Bytes.concatenate(left, right)));
+  }
 }
