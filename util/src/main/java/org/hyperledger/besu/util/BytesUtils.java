@@ -74,4 +74,115 @@ public final class BytesUtils {
     }
     return diff == 0;
   }
+
+  /**
+   * Return a newly allocated copy of {@code bytes} with the element order reversed.
+   *
+   * @param bytes the bytes to reverse
+   * @return the reversed copy
+   */
+  public static byte[] reverse(final byte[] bytes) {
+    Objects.requireNonNull(bytes, "bytes");
+    final byte[] out = new byte[bytes.length];
+    for (int i = 0; i < bytes.length; i++) {
+      out[i] = bytes[bytes.length - 1 - i];
+    }
+    return out;
+  }
+
+  /**
+   * XOR two equal-length arrays into a newly allocated array.
+   *
+   * @param left the left-hand bytes
+   * @param right the right-hand bytes
+   * @return {@code left XOR right}
+   * @throws IllegalArgumentException if the arrays have different lengths
+   */
+  public static byte[] xor(final byte[] left, final byte[] right) {
+    Objects.requireNonNull(left, "left");
+    Objects.requireNonNull(right, "right");
+    if (left.length != right.length) {
+      throw new IllegalArgumentException(
+          "xor requires equal lengths, got " + left.length + " and " + right.length);
+    }
+    final byte[] out = new byte[left.length];
+    for (int i = 0; i < left.length; i++) {
+      out[i] = (byte) (left[i] ^ right[i]);
+    }
+    return out;
+  }
+
+  /**
+   * Copy a half-open range {@code [start, end)} out of {@code bytes}.
+   *
+   * @param bytes the source array
+   * @param start the inclusive start index
+   * @param end the exclusive end index
+   * @return a newly allocated slice
+   */
+  public static byte[] slice(final byte[] bytes, final int start, final int end) {
+    Objects.requireNonNull(bytes, "bytes");
+    if (start < 0 || end < start || end > bytes.length) {
+      throw new IndexOutOfBoundsException(
+          "invalid slice [" + start + ", " + end + ") for length " + bytes.length);
+    }
+    final byte[] out = new byte[end - start];
+    System.arraycopy(bytes, start, out, 0, out.length);
+    return out;
+  }
+
+  /**
+   * Left-pad {@code bytes} with zeros so that the result has length {@code size}.
+   *
+   * @param bytes the source array
+   * @param size the desired length
+   * @return {@code bytes} unchanged if already long enough, otherwise a zero-padded copy
+   */
+  public static byte[] leftPad(final byte[] bytes, final int size) {
+    Objects.requireNonNull(bytes, "bytes");
+    if (size < 0) {
+      throw new IllegalArgumentException("size must not be negative");
+    }
+    if (bytes.length >= size) {
+      return bytes.clone();
+    }
+    final byte[] out = new byte[size];
+    System.arraycopy(bytes, 0, out, size - bytes.length, bytes.length);
+    return out;
+  }
+
+  /**
+   * Right-pad {@code bytes} with zeros so that the result has length {@code size}.
+   *
+   * @param bytes the source array
+   * @param size the desired length
+   * @return {@code bytes} unchanged if already long enough, otherwise a zero-padded copy
+   */
+  public static byte[] rightPad(final byte[] bytes, final int size) {
+    Objects.requireNonNull(bytes, "bytes");
+    if (size < 0) {
+      throw new IllegalArgumentException("size must not be negative");
+    }
+    if (bytes.length >= size) {
+      return bytes.clone();
+    }
+    final byte[] out = new byte[size];
+    System.arraycopy(bytes, 0, out, 0, bytes.length);
+    return out;
+  }
+
+  /**
+   * Trim leading zero bytes. An all-zero or empty array becomes an empty array.
+   *
+   * @param bytes the source array
+   * @return a copy without leading zeros
+   */
+  public static byte[] trimLeadingZeros(final byte[] bytes) {
+    Objects.requireNonNull(bytes, "bytes");
+    int start = 0;
+    while (start < bytes.length && bytes[start] == 0) {
+      start++;
+    }
+    return slice(bytes, start, bytes.length);
+  }
 }

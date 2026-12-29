@@ -116,4 +116,46 @@ public final class ConfigValidation {
     }
     return values;
   }
+
+  /**
+   * Require a non-negative number. Zero is accepted.
+   *
+   * @param name the configuration key
+   * @param value the configured value
+   * @return {@code value}
+   */
+  public static long requireNonNegative(final String name, final long value) {
+    if (value < 0) {
+      throw new InvalidConfigurationException(name + " must not be negative, got " + value);
+    }
+    return value;
+  }
+
+  /**
+   * Require a valid even-length hexadecimal string, with or without a {@code 0x} prefix.
+   *
+   * @param name the configuration key
+   * @param value the configured value
+   * @return {@code value}
+   */
+  public static String requireHex(final String name, final String value) {
+    if (!HexStringUtils.isValidHex(value)) {
+      throw new InvalidConfigurationException(name + " must be a valid even-length hex string");
+    }
+    return value;
+  }
+
+  /**
+   * Require a 20-byte hexadecimal account address.
+   *
+   * @param name the configuration key
+   * @param value the configured value
+   * @return the normalized {@code 0x}-prefixed lower-case address
+   */
+  public static String requireAddress(final String name, final String value) {
+    if (!AddressUtils.isAddress(value)) {
+      throw new InvalidConfigurationException(name + " must be a 20-byte hex address");
+    }
+    return AddressUtils.normalize(value);
+  }
 }
