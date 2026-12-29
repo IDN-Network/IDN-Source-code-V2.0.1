@@ -94,4 +94,14 @@ public class HashTest {
     assertThat(Hash.keccak256(left, right))
         .isEqualTo(Hash.keccak256(Bytes.concatenate(left, right)));
   }
+
+  /** Validate that the two-argument sha256 hashes the concatenation. */
+  @Test
+  public void sha256OfConcatenation() {
+    final Bytes left = Bytes.wrap("cow".getBytes(UTF_8));
+    final Bytes right = Bytes.wrap("horse".getBytes(UTF_8));
+    assertThat(Hash.sha256(left, right)).isEqualTo(Hash.sha256(Bytes.concatenate(left, right)));
+    assertThat(Hash.doubleSha256(left, right))
+        .isEqualTo(Hash.doubleSha256(Bytes.concatenate(left, right)));
+  }
 }

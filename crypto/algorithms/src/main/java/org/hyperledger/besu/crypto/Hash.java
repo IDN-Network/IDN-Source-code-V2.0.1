@@ -112,6 +112,32 @@ public abstract class Hash {
   }
 
   /**
+   * Digest the concatenation of two inputs using SHA2-256.
+   *
+   * <p>This is the SHA-2 counterpart of {@link #keccak256(Bytes, Bytes)} and is useful when a
+   * protocol needs a hash that is not Ethereum-specific, for example when combining a classical
+   * secret with a post-quantum secret.
+   *
+   * @param left The left input bytes.
+   * @param right The right input bytes.
+   * @return A digest of {@code left || right}.
+   */
+  public static Bytes32 sha256(final Bytes left, final Bytes right) {
+    return sha256(Bytes.concatenate(left, right));
+  }
+
+  /**
+   * Digest the concatenation of two inputs using double SHA2-256.
+   *
+   * @param left The left input bytes.
+   * @param right The right input bytes.
+   * @return {@code SHA256(SHA256(left || right))}.
+   */
+  public static Bytes32 doubleSha256(final Bytes left, final Bytes right) {
+    return doubleSha256(Bytes.concatenate(left, right));
+  }
+
+  /**
    * Digest using RIPEMD-160.
    *
    * @param input The input bytes to produce the digest for.
