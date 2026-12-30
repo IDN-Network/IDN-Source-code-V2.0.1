@@ -28,6 +28,8 @@ public class ByteUnitsTest {
     assertThat(ByteUnits.kibibytesToBytes(3)).isEqualTo(3072L);
     assertThat(ByteUnits.mebibytesToBytes(2)).isEqualTo(2L * 1024 * 1024);
     assertThat(ByteUnits.bytesToKibibytes(4096)).isEqualTo(4L);
+    assertThat(ByteUnits.bytesToMebibytes(3L * ByteUnits.MEGABYTE)).isEqualTo(3L);
+    assertThat(ByteUnits.bytesToGibibytes(2L * ByteUnits.GIGABYTE)).isEqualTo(2L);
     assertThat(ByteUnits.format(512)).isEqualTo("512 B");
     assertThat(ByteUnits.format(2048)).isEqualTo("2 KiB");
     assertThat(ByteUnits.format(3L * ByteUnits.MEGABYTE)).isEqualTo("3 MiB");

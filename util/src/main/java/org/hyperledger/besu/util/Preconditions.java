@@ -40,4 +40,18 @@ public class Preconditions {
       throw exceptionGenerator.apply(String.format(template, variables));
     }
   }
+
+  /**
+   * Require that {@code value} is not null, empty or blank, then return it trimmed.
+   *
+   * @param value the candidate string
+   * @param name the field name used in the error message
+   * @return the trimmed value
+   */
+  public static String requireNonBlank(final String value, final String name) {
+    if (value == null || value.isBlank()) {
+      throw new IllegalArgumentException(name + " must not be blank");
+    }
+    return value.trim();
+  }
 }

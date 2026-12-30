@@ -58,6 +58,26 @@ public final class ByteUnits {
   }
 
   /**
+   * Convert a byte count to whole mebibytes, truncating toward zero.
+   *
+   * @param bytes the byte count
+   * @return {@code bytes / 1024 / 1024}
+   */
+  public static long bytesToMebibytes(final long bytes) {
+    return bytes / MEGABYTE;
+  }
+
+  /**
+   * Convert a byte count to whole gibibytes, truncating toward zero.
+   *
+   * @param bytes the byte count
+   * @return {@code bytes / 1024 / 1024 / 1024}
+   */
+  public static long bytesToGibibytes(final long bytes) {
+    return bytes / GIGABYTE;
+  }
+
+  /**
    * Format a byte count as a compact binary size such as {@code 512 B} or {@code 3 MiB}.
    *
    * @param bytes the byte count, must not be negative

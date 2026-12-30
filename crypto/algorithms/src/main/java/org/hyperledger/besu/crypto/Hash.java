@@ -138,6 +138,30 @@ public abstract class Hash {
   }
 
   /**
+   * Digest the concatenation of three inputs using keccak-256.
+   *
+   * @param first The first input bytes.
+   * @param second The second input bytes.
+   * @param third The third input bytes.
+   * @return A digest of {@code first || second || third}.
+   */
+  public static Bytes32 keccak256(final Bytes first, final Bytes second, final Bytes third) {
+    return keccak256(Bytes.concatenate(first, second, third));
+  }
+
+  /**
+   * Digest the concatenation of three inputs using SHA2-256.
+   *
+   * @param first The first input bytes.
+   * @param second The second input bytes.
+   * @param third The third input bytes.
+   * @return A digest of {@code first || second || third}.
+   */
+  public static Bytes32 sha256(final Bytes first, final Bytes second, final Bytes third) {
+    return sha256(Bytes.concatenate(first, second, third));
+  }
+
+  /**
    * Digest using RIPEMD-160.
    *
    * @param input The input bytes to produce the digest for.

@@ -104,4 +104,16 @@ public class HashTest {
     assertThat(Hash.doubleSha256(left, right))
         .isEqualTo(Hash.doubleSha256(Bytes.concatenate(left, right)));
   }
+
+  /** Validate that the three-argument keccak256 hashes the concatenation. */
+  @Test
+  public void keccak256OfThreeInputs() {
+    final Bytes first = Bytes.wrap("cow".getBytes(UTF_8));
+    final Bytes second = Bytes.wrap("horse".getBytes(UTF_8));
+    final Bytes third = Bytes.wrap("idn".getBytes(UTF_8));
+    assertThat(Hash.keccak256(first, second, third))
+        .isEqualTo(Hash.keccak256(Bytes.concatenate(first, second, third)));
+    assertThat(Hash.sha256(first, second, third))
+        .isEqualTo(Hash.sha256(Bytes.concatenate(first, second, third)));
+  }
 }
